@@ -55,7 +55,7 @@ function drawCart() {
 }
 
 Object.keys(MENU).forEach((section, i) => {
-  const link = make("a", section, $("nav")); link.href = "#c" + i;
+  const link = make("a", section, $("nav")); link.href = "#c" + i; link.onclick = e => { e.preventDefault(); $("c" + i).scrollIntoView(); };
   const card = make("section", "", $("menu")); card.className = "category"; card.id = "c" + i;
   const title = make("div", "", card); title.className = "title";
   const img = make("img", "", title); img.src = IMG[PHOTOS[section]]; img.alt = section;
@@ -64,14 +64,23 @@ Object.keys(MENU).forEach((section, i) => {
 });
 drawCart();
 
-document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
-  mode = b.dataset.mode;
-  document.querySelectorAll(".dine").forEach(el => el.hidden = mode !== "dine");
-  document.querySelectorAll(".delivery").forEach(el => el.hidden = mode !== "delivery");
-  $("home").hidden = true; $("app").hidden = false;
+function show(m) {
+  if (m) {
+    mode = m;
+    document.querySelectorAll(".dine").forEach(el => el.hidden = mode !== "dine");
+    document.querySelectorAll(".delivery").forEach(el => el.hidden = mode !== "delivery");
+  }
+  $("home").hidden = !!m; $("app").hidden = !m;
   window.scrollTo(0, 0);
+}
+// Makes the phone's back button return to the first screen
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+  history.pushState({mode: b.dataset.mode}, "");
+  show(b.dataset.mode);
 });
-$("back").onclick = () => { $("app").hidden = true; $("home").hidden = false; window.scrollTo(0, 0); };
+window.onpopstate = e => show(e.state?.mode);
+$("back").onclick = () => history.back();
+if (history.state?.mode) show(history.state.mode);
 $("cartBtn").onclick = () => $("cartBox").scrollIntoView();
 
 $("locate").onclick = () => {
