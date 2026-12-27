@@ -114,3 +114,5 @@ $("send").onclick = async () => {
     $("send").disabled = false;
   }
 };
+
+document.querySelectorAll("[data-img]").forEach(el => el.src = IMG[el.dataset.img]);
