@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vriksh Bistro - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Orders</h1>
+  <p>Sample dashboard: shows only orders made on this device.</p>
+  <div id="list"></div>
+</main>
+<script>
+function draw() {
+  let orders = [];
+  try { orders = JSON.parse(localStorage.getItem("orders") || "[]"); } catch {}
+  const list = document.getElementById("list");
+  list.textContent = orders.length ? "" : "No orders yet.";
+  for (const o of orders) {
+    const d = document.createElement("div"); d.className = "order";
+    d.textContent = [o.time, o.name + " " + o.phone, o.items.split(" | ").join("\n"), "Total: ₹" + o.total].join("\n");
+    list.appendChild(d);
+  }
+}
+draw();
+window.onstorage = draw;
+</script>
+</body>
+</html>

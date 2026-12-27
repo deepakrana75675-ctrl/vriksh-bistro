@@ -10,19 +10,37 @@
 <header class="hero">
   <p class="eyebrow">Good Food · Good Mood · Good Vibes</p>
   <h1>Vriksh Bistro</h1>
-  <p class="sample">Sample preview · orders are not sent yet</p>
+  <p class="sample">Sample preview</p>
 </header>
-<nav id="nav"></nav>
-<main>
-  <div id="menu"></div>
-  <section class="details">
-    <h2>Your details</h2>
-    <input id="name" placeholder="Your name">
-    <input id="phone" type="tel" placeholder="Phone number (10 digits)">
-    <textarea id="note" rows="3" placeholder="Table number or note (for Cheese Burst, say which pizza)"></textarea>
-  </section>
-</main>
-<div class="bar"><button id="send">Place order · ₹0</button></div>
+
+<div id="home" class="home">
+  <button data-mode="dine">Dine In<small>Order from your table</small></button>
+  <button data-mode="delivery">Place Order<small>Get it delivered</small></button>
+</div>
+
+<div id="app" hidden>
+  <nav id="nav"></nav>
+  <main>
+    <button id="back" class="link">← Change Dine In / Place Order</button>
+    <div id="menu"></div>
+    <section id="cartBox" class="category">
+      <h2>Your cart</h2>
+      <div id="cartList"></div>
+    </section>
+    <section class="details">
+      <h2>Your details</h2>
+      <input id="name" placeholder="Your name">
+      <input id="table" class="dine" type="number" min="1" placeholder="Table number">
+      <input id="phone" class="delivery" type="tel" placeholder="Phone number (10 digits)">
+      <textarea id="address" class="delivery" rows="3" placeholder="Delivery address"></textarea>
+      <button id="locate" class="delivery wide">📍 Set my current location</button>
+      <p id="located" class="delivery"></p>
+      <textarea id="note" rows="2" placeholder="Note (for Cheese Burst, say which pizza)"></textarea>
+      <button id="send" class="wide">Place order</button>
+    </section>
+  </main>
+  <div class="bar"><button id="cartBtn">View cart · ₹0</button></div>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
