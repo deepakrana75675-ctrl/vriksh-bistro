@@ -5,23 +5,67 @@ const IMG = {"burgers":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 const WEB_APP_URL = "";
 
 const MENU = {
- "Burgers":[["Veg Burger",60],["Cheese Paneer Burger",90]],
- "Sandwiches":[["Veg Sandwich",60],["Peri Peri Paneer Sandwich",99],["Cheese Paneer Sandwich",130]],
- "Pasta":[["White Sauce Pasta",150],["Red Sauce Pasta",150]],
- "Cold Drinks & Shakes":[["Cold Coffee (Nescafe)",80],["Cold Coffee (Davidoff)",120],["Oreo Shake",100],["Kitkat Shake",120]],
- "Fries":[["Salted Fries",70],["Peri Peri Fries",90],["Cheese Burst Fries",120]],
- "Pizzas (Regular)":[["Onion Pizza",149],["Tomato Pizza",149],["Corn Pizza",149],["Capsicum Pizza",149],["Farm Fresh Pizza",249],["Tandoori Paneer Pizza",249]],
+ "Burgers":[["Veg Burger",60],["Cheese Burger",80],["Cheese Paneer Burger",99],["Kurkure Burger",140],["Punjabi Makhni Burger",90]],
+ "Fries":[["Salted Fries",60],["Peri Peri Fries",90],["Cheese Burst Fries",120]],
+ "Sandwiches":[["Veg Grilled Sandwich",80],["Peri Peri Paneer Sandwich",99],["Cheese Paneer Sandwich",120]],
+ "Punjabi Taste":[["Chhole Chawal",99],["Chhole Bhature",120]],
+ "Noodles":[["Chowmein",80],["Veg Noodles",99],["Veg Hakka Noodles",149],["Singapuri Noodles",199],["Chilli Garlic Noodles",180]],
+ "Pasta":[["White Sauce Pasta",160],["Red Sauce Pasta",160],["Garlic Bread Sticks",90]],
+ "Special Snacks":[["Veg Kabab Stick",60],["Chinese Lollipop",99],["Veg Cutlet",99],["Bun Maska",49],["Crispy Corn",99],["Chinese Bhel",99]],
+ "Coffee & Shakes":[["Iced Black Coffee",60],["Hot Coffee",40],["Hot Black Coffee",40],["Cold Coffee (Nescafe)",80],["Cold Coffee (Davidoff)",120],["Oreo Shake",120],["Kitkat Shake",120],["Chocolate Shake",149]],
+ "Mojitos":[["Virgin Mojito",99],["Blue Curacao Mojito",99],["Green Apple Mojito",99],["Strawberry Mojito",99]],
+ "Pizzas (Regular)":[["Cheese Onion Pizza",199],["Cheese Tomato Pizza",199],["Cheese Capsicum Pizza",199],["Cheese Corn Pizza",199],["Farm Fresh Pizza",249],["Makhni Paneer Pizza",249],["Tandoori Paneer Pizza",249]],
  "Pizzas (Medium)":[["Farm Fresh Pizza (Medium)",450],["Tandoori Paneer Pizza (Medium)",450],["Makhni Paneer Pizza (Medium)",550]],
  "Pizza Add-on (any pizza)":[["Cheese Burst (extra)",99]],
- "Maggi & More":[["Plain Maggi",60],["Vegetable Maggi",99],["Bun Maska",50]],
- "Beverages":[["Classic Chai",30],["Masala Chai",40],["Blue Ocean Mojito",120],["Virgin Mojito",120]],
+ "Chatpata Chinese":[["Pao Bhaji",99],["Chilli Potato",120],["Honey Chilli Potato",149],["Chilli Paneer Dry",199],["Chilli Paneer Gravy",159],["Manchurian Dry",120],["Manchurian Gravy",99],["Spring Roll",99],["Cheese Blend Roll",149],["Fried Rice",99]],
+ "Soups":[["Hot n Sour Soup",99],["Manchow Chopsy",99],["Lung Fung Soup",99],["Veg Soup",99],["Lemon Coriander Soup",99]],
+ "Momos":[["Veg Steam Momos",99],["Paneer Steam Momos",120],["Veg Marinated Momos",199],["Veg Kurkure Momos",149],["Veg Afghani Momos",220],["Veg Fried Momos",120],["Paneer Fried Momos",149],["Chilli Gravy Momos",160]],
+ "Wraps":[["Salad Wrap",120],["Aloo Tikki Wrap",90],["Paneer Wrap",120]],
+ "Dessert":[["Choco Lava Cake",99],["Gazar Halwa",79]],
+ "Maggi & More":[["Plain Maggi",60],["Vegetable Maggi",99]],
+ "Beverages":[["Classic Chai",30],["Masala Chai",40]],
  "Combos":[["Fries + Crispy Veg Burger + Cold Drink",140],["Fries + Cheese Paneer Burger + Thumbs Up",160],
   ["2 Thumbs Up + Farm Fresh Medium Pizza + Fries",550],["2 Thumbs Up + Tandoori Paneer Medium Pizza + Fries",550],["2 Thumbs Up + Makhni Paneer Medium Pizza + Fries",550],
   ["Oreo Shake + Fries",180],["Kitkat Shake + Fries",180]]
 };
 
-const PHOTOS = {"Burgers":"burgers","Sandwiches":"sandwiches","Pasta":"pasta","Cold Drinks & Shakes":"drinks","Fries":"fries",
+const PHOTOS = {"Burgers":"burgers","Sandwiches":"sandwiches","Pasta":"pasta","Coffee & Shakes":"drinks","Mojitos":"beverages","Fries":"fries",
   "Pizzas (Regular)":"addon","Pizzas (Medium)":"pizza","Pizza Add-on (any pizza)":"addon","Maggi & More":"maggi","Beverages":"beverages","Combos":"combos"};
+// Photos loaded from Wikimedia Commons: [file name, photographer]
+const WEB_PHOTOS = {
+ "Punjabi Taste": [
+  "Punjabi_chole_bhature.jpg",
+  "Creativecharoo"
+ ],
+ "Noodles": [
+  "Veg_Hakka_Noodles.jpg",
+  "अम्बिका साव"
+ ],
+ "Special Snacks": [
+  "Vegetable_Cutlet_From_India.jpg",
+  "Ntarch"
+ ],
+ "Chatpata Chinese": [
+  "Paneer_Chilli.jpg",
+  "Ramesh NG"
+ ],
+ "Soups": [
+  "Traditional_Vegetable_Soup_from_Argentina.jpg",
+  ""
+ ],
+ "Momos": [
+  "Momos.jpg",
+  "Delhifoodwalks"
+ ],
+ "Wraps": [
+  "Paneer_kathi_roll_homemade.jpg",
+  ""
+ ],
+ "Dessert": [
+  "Gajar_Ka_Halwa.JPG",
+  "Miansari66"
+ ]
+};
 const cart = {}, counts = {};
 let mode = "dine", mapLink = "";
 const $ = id => document.getElementById(id);
@@ -58,11 +102,21 @@ Object.keys(MENU).forEach((section, i) => {
   const link = make("a", section, $("nav")); link.href = "#c" + i; link.onclick = e => { e.preventDefault(); $("c" + i).scrollIntoView(); };
   const card = make("section", "", $("menu")); card.className = "category"; card.id = "c" + i;
   const title = make("div", "", card); title.className = "title";
-  const img = make("img", "", title); img.src = IMG[PHOTOS[section]]; img.alt = section;
+  const src = PHOTOS[section] ? IMG[PHOTOS[section]] : WEB_PHOTOS[section] && "https://commons.wikimedia.org/wiki/Special:FilePath/" + WEB_PHOTOS[section][0] + "?width=250";
+  if (src) { const img = make("img", "", title); img.onerror = () => img.remove(); img.src = src; img.alt = section; }
   make("h2", section, title);
   for (const [name, price] of MENU[section]) counts[name] = row(card, name, price);
 });
 drawCart();
+
+// Small photo credit line at the end of the menu (free photos ask for this)
+const credits = make("p", "Photos from Wikimedia Commons: ", $("menu"));
+credits.style.cssText = "font-size:11px;opacity:.6;text-align:center";
+Object.entries(WEB_PHOTOS).forEach(([section, [file, author]], i) => {
+  if (i) credits.append(", ");
+  const a = make("a", section + (author ? " (" + author + ")" : ""), credits);
+  a.href = "https://commons.wikimedia.org/wiki/File:" + file; a.target = "_blank"; a.style.color = "inherit";
+});
 
 function show(m) {
   if (m) {
