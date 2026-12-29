@@ -16,7 +16,6 @@ const MENU = {
  "Mojitos":[["Virgin Mojito",99],["Blue Curacao Mojito",99],["Green Apple Mojito",99],["Strawberry Mojito",99]],
  "Pizzas (Regular)":[["Cheese Onion Pizza",199],["Cheese Tomato Pizza",199],["Cheese Capsicum Pizza",199],["Cheese Corn Pizza",199],["Farm Fresh Pizza",249],["Makhni Paneer Pizza",249],["Tandoori Paneer Pizza",249]],
  "Pizzas (Medium)":[["Farm Fresh Pizza (Medium)",450],["Tandoori Paneer Pizza (Medium)",450],["Makhni Paneer Pizza (Medium)",550]],
- "Pizza Add-on (any pizza)":[["Cheese Burst (extra)",99]],
  "Chatpata Chinese":[["Pao Bhaji",99],["Chilli Potato",120],["Honey Chilli Potato",149],["Chilli Paneer Dry",199],["Chilli Paneer Gravy",159],["Manchurian Dry",120],["Manchurian Gravy",99],["Spring Roll",99],["Cheese Blend Roll",149],["Fried Rice",99]],
  "Soups":[["Hot n Sour Soup",99],["Manchow Chopsy",99],["Lung Fung Soup",99],["Veg Soup",99],["Lemon Coriander Soup",99]],
  "Momos":[["Veg Steam Momos",99],["Paneer Steam Momos",120],["Veg Marinated Momos",199],["Veg Kurkure Momos",149],["Veg Afghani Momos",220],["Veg Fried Momos",120],["Paneer Fried Momos",149],["Chilli Gravy Momos",160]],
@@ -30,7 +29,7 @@ const MENU = {
 };
 
 const PHOTOS = {"Burgers":"burgers","Sandwiches":"sandwiches","Pasta":"pasta","Coffee & Shakes":"drinks","Mojitos":"beverages","Fries":"fries",
-  "Pizzas (Regular)":"addon","Pizzas (Medium)":"pizza","Pizza Add-on (any pizza)":"addon","Maggi & More":"maggi","Beverages":"beverages","Combos":"combos"};
+  "Pizzas (Regular)":"addon","Pizzas (Medium)":"pizza","Maggi & More":"maggi","Beverages":"beverages","Combos":"combos"};
 // Free photos (no credit needed) loaded from Wikimedia Commons
 const WEB_PHOTOS = {
  "Special Snacks": ["Vegetable_Cutlet_From_India.jpg"],
@@ -39,6 +38,9 @@ const WEB_PHOTOS = {
  "Wraps": ["Crispy_Chick'n_Caesar_Wrap.jpg"]
 };
 const cart = {}, counts = {};
+// Add-ons offered when a customer taps + on any pizza. To add more, write them like ["Extra Cheese",40]
+const PIZZA_ADDONS = [["Cheese Burst",99]];
+const PIZZAS = new Set(Object.keys(MENU).filter(k => k.startsWith("Pizzas")).flatMap(k => MENU[k].map(x => x[0])));
 let mode = "dine", mapLink = "";
 const $ = id => document.getElementById(id);
 const total = () => Object.values(cart).reduce((s,x) => s + x.qty * x.price, 0);
@@ -47,27 +49,58 @@ const make = (tag, text, parent) => { const el = document.createElement(tag); el
 function change(name, price, d) {
   const qty = Math.max(0, (cart[name]?.qty || 0) + d);
   if (qty) cart[name] = {qty, price}; else delete cart[name];
-  counts[name].textContent = qty;
+  const base = name.split(" with ")[0];
+  counts[base].textContent = Object.entries(cart).reduce((n,[k,x]) => k.split(" with ")[0] === base ? n + x.qty : n, 0);
   drawCart();
 }
 
 function row(parent, name, price) {
   const line = make("div", "", parent); line.className = "item";
   make("span", name, line).className = "label";
-  make("span", "₹" + price, line).className = "price";
+  make("span", price, line).className = "price";
   const minus = make("button", "−", line), count = make("span", cart[name]?.qty || 0, line), plus = make("button", "+", line);
   count.className = "count";
-  minus.onclick = () => change(name, price, -1);
-  plus.onclick = () => change(name, price, 1);
+  const pizzaOnMenu = parent.id !== "cartList" && PIZZAS.has(name);
+  minus.onclick = () => {
+    if (!pizzaOnMenu) return change(name, price, -1);
+    // Remove the plain pizza first, otherwise the last one with add-ons
+    const key = cart[name] ? name : Object.keys(cart).reverse().find(k => k.startsWith(name + " with "));
+    if (key) change(key, cart[key].price, -1);
+  };
+  plus.onclick = () => pizzaOnMenu ? askAddons(name, price) : change(name, price, 1);
   return count;
+}
+
+function askAddons(name, price) {
+  const box = make("dialog", "", document.body);
+  box.style.cssText = "width:90%;max-width:360px;border:1px solid var(--gold);border-radius:18px;padding:18px;background:var(--card);color:var(--cream)";
+  make("h2", name, box);
+  make("p", "Want any add-ons?", box);
+  const picks = PIZZA_ADDONS.map(([addon, extra]) => {
+    const label = make("label", "", box); label.style.cssText = "display:flex;gap:10px;align-items:center;padding:10px 0";
+    const tick = make("input", "", label); tick.type = "checkbox"; tick.style.cssText = "width:22px;height:22px;margin:0";
+    make("span", addon + " (+" + extra + ")", label);
+    return {tick, addon, extra};
+  });
+  const add = make("button", "Add to cart", box); add.className = "wide";
+  const cancel = make("button", "Cancel", box); cancel.className = "link wide";
+  add.onclick = () => {
+    const chosen = picks.filter(x => x.tick.checked);
+    const key = chosen.length ? name + " with " + chosen.map(x => x.addon).join(" & ") : name;
+    change(key, chosen.reduce((sum, x) => sum + x.extra, price), 1);
+    box.close();
+  };
+  cancel.onclick = () => box.close();
+  box.onclose = () => box.remove();
+  box.showModal();
 }
 
 function drawCart() {
   $("cartList").textContent = "";
   for (const [name, x] of Object.entries(cart)) row($("cartList"), name, x.price);
   if (!total()) make("p", "Your cart is empty.", $("cartList"));
-  else make("p", "Total: ₹" + total(), $("cartList"));
-  $("cartBtn").textContent = "View cart · ₹" + total();
+  else make("p", "Total: " + total(), $("cartList"));
+  $("cartBtn").textContent = "View cart · " + total();
 }
 
 Object.keys(MENU).forEach((section, i) => {
@@ -80,6 +113,12 @@ Object.keys(MENU).forEach((section, i) => {
   for (const [name, price] of MENU[section]) counts[name] = row(card, name, price);
 });
 drawCart();
+
+// A table's QR code can end in ?table=5, which fills in the table number
+const tableNo = new URLSearchParams(location.search).get("table");
+if (/^\d{1,3}$/.test(tableNo)) $("table").value = tableNo;
+$("table").placeholder = "Table number (written on your table)";
+$("note").placeholder = "Note for the kitchen (optional)";
 
 function show(m) {
   if (m) {
