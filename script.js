@@ -21,7 +21,7 @@ const MENU = {
  "Soups":[["Hot n Sour Soup",99],["Manchow Chopsy",99],["Lung Fung Soup",99],["Veg Soup",99],["Lemon Coriander Soup",99]],
  "Momos":[["Veg Steam Momos",99],["Paneer Steam Momos",120],["Veg Marinated Momos",199],["Veg Kurkure Momos",149],["Veg Afghani Momos",220],["Veg Fried Momos",120],["Paneer Fried Momos",149],["Chilli Gravy Momos",160]],
  "Wraps":[["Salad Wrap",120],["Aloo Tikki Wrap",90],["Paneer Wrap",120]],
- "Dessert":[["Choco Lava Cake",99],["Gazar Halwa",79]],
+ "Dessert":[["Choco Lava Cake",99],["Gazar Halwa (200g)",160]],
  "Maggi & More":[["Plain Maggi",60],["Vegetable Maggi",99]],
  "Beverages":[["Classic Chai",30],["Masala Chai",40]],
  "Combos":[["Fries + Crispy Veg Burger + Cold Drink",140],["Fries + Cheese Paneer Burger + Thumbs Up",160],
@@ -31,40 +31,12 @@ const MENU = {
 
 const PHOTOS = {"Burgers":"burgers","Sandwiches":"sandwiches","Pasta":"pasta","Coffee & Shakes":"drinks","Mojitos":"beverages","Fries":"fries",
   "Pizzas (Regular)":"addon","Pizzas (Medium)":"pizza","Pizza Add-on (any pizza)":"addon","Maggi & More":"maggi","Beverages":"beverages","Combos":"combos"};
-// Photos loaded from Wikimedia Commons: [file name, photographer]
+// Free photos (no credit needed) loaded from Wikimedia Commons
 const WEB_PHOTOS = {
- "Punjabi Taste": [
-  "Punjabi_chole_bhature.jpg",
-  "Creativecharoo"
- ],
- "Noodles": [
-  "Veg_Hakka_Noodles.jpg",
-  "अम्बिका साव"
- ],
- "Special Snacks": [
-  "Vegetable_Cutlet_From_India.jpg",
-  "Ntarch"
- ],
- "Chatpata Chinese": [
-  "Paneer_Chilli.jpg",
-  "Ramesh NG"
- ],
- "Soups": [
-  "Traditional_Vegetable_Soup_from_Argentina.jpg",
-  ""
- ],
- "Momos": [
-  "Momos.jpg",
-  "Delhifoodwalks"
- ],
- "Wraps": [
-  "Paneer_kathi_roll_homemade.jpg",
-  ""
- ],
- "Dessert": [
-  "Gajar_Ka_Halwa.JPG",
-  "Miansari66"
- ]
+ "Special Snacks": ["Vegetable_Cutlet_From_India.jpg"],
+ "Dessert": ["Gajar_Ka_Halwa.JPG"],
+ "Soups": ["Amy's_lentil_vegetable_soup.jpg"],
+ "Wraps": ["Crispy_Chick'n_Caesar_Wrap.jpg"]
 };
 const cart = {}, counts = {};
 let mode = "dine", mapLink = "";
@@ -108,15 +80,6 @@ Object.keys(MENU).forEach((section, i) => {
   for (const [name, price] of MENU[section]) counts[name] = row(card, name, price);
 });
 drawCart();
-
-// Small photo credit line at the end of the menu (free photos ask for this)
-const credits = make("p", "Photos from Wikimedia Commons: ", $("menu"));
-credits.style.cssText = "font-size:11px;opacity:.6;text-align:center";
-Object.entries(WEB_PHOTOS).forEach(([section, [file, author]], i) => {
-  if (i) credits.append(", ");
-  const a = make("a", section + (author ? " (" + author + ")" : ""), credits);
-  a.href = "https://commons.wikimedia.org/wiki/File:" + file; a.target = "_blank"; a.style.color = "inherit";
-});
 
 function show(m) {
   if (m) {
